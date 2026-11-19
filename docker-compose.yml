@@ -26,11 +26,13 @@ services:
       - "${APP_PORT}:3000"
     volumes:
       - docmost:/app/data/storage
+    restart: unless-stopped
     depends_on:
       - redis
 
   redis:
     image: redis:alpine
+    restart: unless-stopped
     volumes:
       - redis_data:/data
 
